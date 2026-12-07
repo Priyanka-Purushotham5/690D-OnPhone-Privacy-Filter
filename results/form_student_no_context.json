@@ -1,0 +1,19 @@
+{
+  "leakage": 0.0,
+  "leakage_contextual": 0.0,
+  "leakage_explicit": 0.0,
+  "over_redaction": 0.5454545454545454,
+  "precision": 0.6388888888888888,
+  "recall": 1.0,
+  "f1": 0.7796610169491525,
+  "n_should_redact": 184,
+  "n_needed": 44,
+  "leakage_ci95": [
+    0.0,
+    0.0
+  ],
+  "over_redaction_ci95": [
+    0.37142857142857144,
+    0.6610169491525424
+  ]
+}

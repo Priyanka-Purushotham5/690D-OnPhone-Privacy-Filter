@@ -1,0 +1,28 @@
+{
+ "item_encoder_fp32": {
+  "median_ms_per_16_items": 112.6,
+  "rss_increase_mb": 135.5,
+  "file_mb": 89.9
+ },
+ "item_encoder_int8": {
+  "median_ms_per_16_items": 89.3,
+  "rss_increase_mb": 39.8,
+  "file_mb": 23.5
+ },
+ "item_encoder_int4": {
+  "median_ms_per_16_items": 73.9,
+  "rss_increase_mb": 21.6,
+  "file_mb": 12.3
+ },
+ "screen_layer_fp32": {
+  "median_ms": 3.77
+ },
+ "screen_layer_int8": {
+  "median_ms": 4.66
+ },
+ "machine": {
+  "cpu": "x86_64",
+  "system": "Linux",
+  "threads": 4
+ }
+}

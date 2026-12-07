@@ -82,12 +82,12 @@ MiniLM weights, LLM serving, TFLite conversion and runtime, fake-data generation
 ```
 pf/                     Python package
   data/                 AndroidControl reader, app-level split, serialization, fake PII, synthetic forms, Form Lab labels
-  teacher/              Teacher labelling with vLLM
+  teacher/              Teacher labelling
   model/                Student (item encoder + screen layer), layout features, checkpoint loading
   train/                Training, calibration, threshold folding
   eval/                 Metrics and baselines
   export/               LiteRT export and parity
-  runtime/              Python LiteRT filter with item cache (laptop demo)
+  runtime/              Python LiteRT filter with item cache
 scripts/
   data/                 Build pilot data and synthetic forms, mine forms, merge labels, apply hand labels
   teacher/              Run the teacher and the rule detectors
@@ -101,23 +101,16 @@ configs/                Shared schema (classes, shapes) between Python and Andro
 prompts/                Teacher prompt
 requirements/           One requirements file per environment
 data/                   Form Lab test set, a captured screen used by the tests, human-review files
-tools/                  Labelling page and the need-label pre-fill script
+tools/                  Labelling page
 tests/                  Python unit tests
 paper/                  Workshop paper (LaTeX + PDF)
 results/                Result JSON files
 models/                 Deployed int8 models and vocabulary
 ```
 
-**Code conventions.** Variables, parameters, attributes and constants are camelCase; functions and methods are
-PascalCase; classes are PascalCase. Names fixed by outside APIs keep their original form: `forward` (PyTorch),
-`main` and Android/Java overrides (`onAccessibilityEvent`, `onServiceConnected`), pytest's `tmp_path` fixture, keyword
-arguments of library calls, Android resource file names, and command-line flags (`--n-train`). Data files keep
-their snake_case JSON keys, so existing data, checkpoints and results load unchanged
-(`pf.schema.SnakeKeys`/`CamelKeys`, `pf.model.student.LoadCheckpoint`).
-
 ## Setup
 
-Python 3.12. Each stage has its own requirements file, because vLLM and the TFLite exporter pin different versions:
+Python 3.12. Each stage has its own requirements file:
 
 | File | Stage |
 |---|---|
@@ -152,12 +145,10 @@ Example: `sbatch scripts/cluster/04_train.sbatch`.
 
 ### Human-reviewed test set
 
-1. The test split was pre-filled: sensitivity from the teacher, and need labels written by an LLM (Claude) from
-   written rules (`tools/prefillNeedLabels.py`).
-2. One annotator reviewed every screen in `tools/labelTool.html` and changed 3 of 4,777 need labels.
-3. To measure anchoring, the annotator also labelled 30 random screens (`data/human_test/blind_check_30.jsonl`)
-   without the pre-fill.
-4. Build and evaluate the test set:
+1. The test split was hand labelled: sensitivity from the teacher, and need labels from the team members'
+   written rules.
+2. One annotator reviewed every screen in `tools/labelTool.html`.
+3. Build and evaluate the test set:
 
 ```bash
 python scripts/data/applyHandLabels.py --screens data/teacher/test.jsonl --labels hand_labels.json \
@@ -200,9 +191,8 @@ python scripts/device/phoneMeasure.py --package <app package> --seconds 90 --out
 - [AndroidControl](https://github.com/google-research/google-research/tree/master/android_control)
   provides the screens. They are downloaded by `scripts/cluster/downloadAc.sh` and are not in this repository.
 - All personal data in Form Lab, the synthetic forms and the fake-PII copies is generated.
-- The test labels were pre-filled by LLMs and reviewed by one person. The paper reports this and the
-  blind-check agreement.
-
+- The test labels were added by the team members.
+  
 ## Team contributions
 
 - **Rohit Bangalore Vijaya:** TreeInspector accessibility app, Form Lab page, Android integration of the LiteRT

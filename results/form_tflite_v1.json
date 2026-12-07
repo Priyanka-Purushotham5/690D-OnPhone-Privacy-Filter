@@ -1,0 +1,62 @@
+{
+  "encoder_fp32+screen_fp32": {
+    "leakage": 0.043478260869565216,
+    "leakage_contextual": 0.047619047619047616,
+    "leakage_explicit": 0.04,
+    "over_redaction": 0.5454545454545454,
+    "precision": 0.7154471544715447,
+    "recall": 0.9565217391304348,
+    "f1": 0.8186046511627906,
+    "n_should_redact": 184,
+    "n_needed": 44,
+    "leakage_ci95": [
+      0.011049723756906077,
+      0.08121827411167512
+    ],
+    "over_redaction_ci95": [
+      0.37142857142857144,
+      0.6610169491525424
+    ],
+    "median_ms_per_screen_no_cache": 354.6
+  },
+  "encoder_int8+screen_int8": {
+    "leakage": 0.043478260869565216,
+    "leakage_contextual": 0.047619047619047616,
+    "leakage_explicit": 0.04,
+    "over_redaction": 0.5454545454545454,
+    "precision": 0.7125506072874493,
+    "recall": 0.9565217391304348,
+    "f1": 0.8167053364269141,
+    "n_should_redact": 184,
+    "n_needed": 44,
+    "leakage_ci95": [
+      0.011049723756906077,
+      0.08121827411167512
+    ],
+    "over_redaction_ci95": [
+      0.37142857142857144,
+      0.6610169491525424
+    ],
+    "median_ms_per_screen_no_cache": 454.9
+  },
+  "encoder_int4+screen_int8": {
+    "leakage": 0.34782608695652173,
+    "leakage_contextual": 0.5119047619047619,
+    "leakage_explicit": 0.21,
+    "over_redaction": 0.3409090909090909,
+    "precision": 0.6857142857142857,
+    "recall": 0.6521739130434783,
+    "f1": 0.6685236768802229,
+    "n_should_redact": 184,
+    "n_needed": 44,
+    "leakage_ci95": [
+      0.31213872832369943,
+      0.38144329896907214
+    ],
+    "over_redaction_ci95": [
+      0.25,
+      0.42
+    ],
+    "median_ms_per_screen_no_cache": 307.5
+  }
+}

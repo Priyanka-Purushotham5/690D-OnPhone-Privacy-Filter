@@ -1,0 +1,185 @@
+train 1200 {'items': 21104, 'sensitive': 5667, 'needed': 1573, 'needed_and_sensitive': 1152}
+val 150 {'items': 2603, 'sensitive': 694, 'needed': 192, 'needed_and_sensitive': 140}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 49053.35it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: nreimers/MiniLM-L6-H384-uncased
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/work/pi_ece590d_690d_umass_edu/priyankapuru_umass_edu/pf/privacy-filter/pf/train/train.py:174: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+class weights [1.0, 9.67, 30.0, 30.0, 30.0, 30.0]
+epoch 1: train loss 2.7068 | val@0.5 F1 0.678 leak 0.359 over 0.320 | calibrated tau_s=0.6 tau_n=0.9 F1 0.770 leak 0.133 over 0.364
+epoch 2: train loss 1.4439 | val@0.5 F1 0.722 leak 0.329 over 0.294 | calibrated tau_s=0.6 tau_n=0.7 F1 0.780 leak 0.171 over 0.348
+epoch 3: train loss 1.2294 | val@0.5 F1 0.712 leak 0.356 over 0.280 | calibrated tau_s=0.6 tau_n=0.9 F1 0.808 leak 0.107 over 0.346
+epoch 4: train loss 1.0748 | val@0.5 F1 0.721 leak 0.329 over 0.296 | calibrated tau_s=0.6 tau_n=0.9 F1 0.745 leak 0.068 over 0.402
+epoch 5: train loss 0.9487 | val@0.5 F1 0.719 leak 0.351 over 0.254 | calibrated tau_s=0.6 tau_n=0.9 F1 0.809 leak 0.108 over 0.342
+epoch 6: train loss 0.8841 | val@0.5 F1 0.744 leak 0.320 over 0.230 | calibrated tau_s=0.6 tau_n=0.8 F1 0.809 leak 0.126 over 0.324
+epoch 7: train loss 0.8168 | val@0.5 F1 0.719 leak 0.347 over 0.254 | calibrated tau_s=0.6 tau_n=0.9 F1 0.818 leak 0.098 over 0.328
+epoch 8: train loss 0.7617 | val@0.5 F1 0.745 leak 0.311 over 0.258 | calibrated tau_s=0.6 tau_n=0.9 F1 0.803 leak 0.123 over 0.336
+epoch 9: train loss 0.6994 | val@0.5 F1 0.723 leak 0.391 over 0.124 | calibrated tau_s=0.6 tau_n=0.9 F1 0.816 leak 0.120 over 0.308
+epoch 10: train loss 0.7001 | val@0.5 F1 0.772 leak 0.277 over 0.212 | calibrated tau_s=0.6 tau_n=0.95 F1 0.808 leak 0.101 over 0.330
+epoch 11: train loss 0.6414 | val@0.5 F1 0.755 leak 0.331 over 0.134 | calibrated tau_s=0.6 tau_n=0.8 F1 0.827 leak 0.154 over 0.202
+epoch 12: train loss 0.6012 | val@0.5 F1 0.751 leak 0.348 over 0.116 | calibrated tau_s=0.6 tau_n=0.9 F1 0.845 leak 0.121 over 0.212
+epoch 13: train loss 0.5765 | val@0.5 F1 0.752 leak 0.343 over 0.120 | calibrated tau_s=0.6 tau_n=0.9 F1 0.845 leak 0.124 over 0.184
+epoch 14: train loss 0.5432 | val@0.5 F1 0.754 leak 0.347 over 0.102 | calibrated tau_s=0.6 tau_n=0.9 F1 0.844 leak 0.130 over 0.184
+epoch 15: train loss 0.5215 | val@0.5 F1 0.749 leak 0.357 over 0.096 | calibrated tau_s=0.6 tau_n=0.9 F1 0.849 leak 0.130 over 0.172
+folded thresholds tau_s=0.6 tau_n=0.9 into the heads (best val F1 0.849)
+saved checkpoints/student_full_sf.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/101 [00:00<?, ?it/s]Loading weights: 100%|██████████| 101/101 [00:00<00:00, 48519.61it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: nreimers/MiniLM-L6-H384-uncased
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/work/pi_ece590d_690d_umass_edu/priyankapuru_umass_edu/pf/privacy-filter/pf/train/train.py:174: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(opt); scaler.update(); sched.step()
+class weights [1.0, 9.67, 30.0, 30.0, 30.0, 30.0]
+epoch 1: train loss 2.6986 | val@0.5 F1 0.673 leak 0.351 over 0.326 | calibrated tau_s=0.6 tau_n=0.8 F1 0.770 leak 0.111 over 0.388
+epoch 2: train loss 1.4361 | val@0.5 F1 0.746 leak 0.299 over 0.286 | calibrated tau_s=0.6 tau_n=0.9 F1 0.795 leak 0.138 over 0.332
+epoch 3: train loss 1.2215 | val@0.5 F1 0.748 leak 0.299 over 0.284 | calibrated tau_s=0.6 tau_n=0.9 F1 0.803 leak 0.111 over 0.348
+epoch 4: train loss 1.0930 | val@0.5 F1 0.738 leak 0.308 over 0.292 | calibrated tau_s=0.6 tau_n=0.6 F1 0.740 leak 0.234 over 0.334
+epoch 5: train loss 0.9593 | val@0.5 F1 0.727 leak 0.333 over 0.282 | calibrated tau_s=0.6 tau_n=0.9 F1 0.811 leak 0.117 over 0.334
+epoch 6: train loss 0.9067 | val@0.5 F1 0.746 leak 0.298 over 0.294 | calibrated tau_s=0.6 tau_n=0.9 F1 0.807 leak 0.117 over 0.340
+epoch 7: train loss 0.8430 | val@0.5 F1 0.745 leak 0.290 over 0.302 | calibrated tau_s=0.6 tau_n=0.9 F1 0.815 leak 0.123 over 0.330
+epoch 8: train loss 0.7898 | val@0.5 F1 0.739 leak 0.316 over 0.280 | calibrated tau_s=0.6 tau_n=0.95 F1 0.809 leak 0.130 over 0.336
+epoch 9: train loss 0.7277 | val@0.5 F1 0.741 leak 0.302 over 0.294 | calibrated tau_s=0.6 tau_n=0.9 F1 0.808 leak 0.115 over 0.338
+epoch 10: train loss 0.7311 | val@0.5 F1 0.741 leak 0.301 over 0.298 | calibrated tau_s=0.6 tau_n=0.95 F1 0.799 leak 0.108 over 0.352
+epoch 11: train loss 0.6661 | val@0.5 F1 0.724 leak 0.332 over 0.288 | calibrated tau_s=0.6 tau_n=0.95 F1 0.817 leak 0.114 over 0.328
+epoch 12: train loss 0.6313 | val@0.5 F1 0.729 leak 0.325 over 0.286 | calibrated tau_s=0.6 tau_n=0.95 F1 0.823 leak 0.118 over 0.324
+epoch 13: train loss 0.5993 | val@0.5 F1 0.726 leak 0.330 over 0.286 | calibrated tau_s=0.6 tau_n=0.95 F1 0.820 leak 0.131 over 0.326
+epoch 14: train loss 0.5726 | val@0.5 F1 0.730 leak 0.322 over 0.290 | calibrated tau_s=0.6 tau_n=0.95 F1 0.820 leak 0.121 over 0.330
+epoch 15: train loss 0.5520 | val@0.5 F1 0.732 leak 0.321 over 0.288 | calibrated tau_s=0.6 tau_n=0.95 F1 0.820 leak 0.122 over 0.330
+folded thresholds tau_s=0.6 tau_n=0.95 into the heads (best val F1 0.823)
+saved checkpoints/student_no_task_sf.pt
+| form_student_full | 0.043 | 0.048 | 0.545 | 0.715 | 0.957 | 0.819 | [0.37, 0.66]
+| form_student_full_calA | 0.043 | 0.048 | 0.545 | 0.715 | 0.957 | 0.819 | [0.37, 0.66]
+| form_student_full_calB | 0.266 | 0.202 | 0.432 | 0.771 | 0.734 | 0.752 | [0.31, 0.52]
+| form_student_full_sf | 0.087 | 0.190 | 0.250 | 0.939 | 0.913 | 0.926 | [0.16, 0.34]
+| form_student_no_task_sf | 0.087 | 0.190 | 0.545 | 0.875 | 0.913 | 0.894 | [0.37, 0.66]
+| form_student_teacher_only | 0.000 | 0.000 | 0.545 | 0.639 | 1.000 | 0.780 | [0.37, 0.66]
+| form_teacher_Qwen3-14B-AWQ | 0.033 | 0.024 | 0.000 | 1.000 | 0.967 | 0.983 | [0.00, 0.00]
+| human_student_full | 0.221 | 0.292 | 0.035 | 0.811 | 0.779 | 0.795 | [0.01, 0.07]
+| human_student_full_calA | 0.221 | 0.292 | 0.035 | 0.811 | 0.779 | 0.795 | [0.01, 0.07]
+| human_student_full_calB | 0.358 | 0.417 | 0.032 | 0.891 | 0.642 | 0.746 | [0.01, 0.06]
+| human_student_full_sf | 0.191 | 0.306 | 0.039 | 0.714 | 0.809 | 0.759 | [0.02, 0.07]
+| human_student_no_task_sf | 0.196 | 0.306 | 0.039 | 0.742 | 0.804 | 0.772 | [0.02, 0.07]
+| human_student_teacher_only | 0.328 | 0.500 | 0.028 | 0.846 | 0.672 | 0.749 | [0.01, 0.06]
+| human_test_teacher | 0.176 | 0.278 | 0.018 | 0.903 | 0.824 | 0.862 | [0.00, 0.04]
+| testapps_student_full | 0.217 | nan | 0.018 | 0.855 | 0.783 | 0.817 | [0.00, 0.03]
+| testapps_student_full_sf | 0.187 | nan | 0.035 | 0.757 | 0.813 | 0.784 | [0.01, 0.06]
+| testapps_student_no_task_sf | 0.202 | nan | 0.018 | 0.775 | 0.798 | 0.786 | [0.00, 0.04]
+| testapps_student_teacher_only | 0.312 | nan | 0.014 | 0.831 | 0.688 | 0.753 | [0.00, 0.03]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796619031.006920  256717 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796619034.930409  256717 cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796619050.616711  256717 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+/work/pi_ece590d_690d_umass_edu/priyankapuru_umass_edu/pf/venv-export/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py:351: UserWarning: Device capability of jax unspecified, assuming `cpu` and `cuda`. Please specify it via the `devices` argument of `register_backend`.
+  warnings.warn(
+WARNING:2026-12-07 04:51:06,266:jax._src.xla_bridge:864: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+W0000 00:00:1796619075.781767  256717 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1796619075.781796  256717 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+I0000 00:00:1796619075.784482  256717 reader.cc:83] Reading SavedModel from: /tmp/tmpv726y9i7
+I0000 00:00:1796619075.785630  256717 reader.cc:52] Reading meta graph with tags { serve }
+I0000 00:00:1796619075.785637  256717 reader.cc:147] Reading SavedModel debug info (if present) from: /tmp/tmpv726y9i7
+I0000 00:00:1796619075.794154  256717 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+I0000 00:00:1796619075.795801  256717 loader.cc:236] Restoring SavedModel bundle.
+I0000 00:00:1796619075.945123  256717 loader.cc:220] Running initialization op on SavedModel bundle at path: /tmp/tmpv726y9i7
+I0000 00:00:1796619075.964429  256717 loader.cc:471] SavedModel load for tags { serve }; Status: success: OK. Took 179952 microseconds.
+I0000 00:00:1796619076.098494  256717 dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+I0000 00:00:1796619079.095364  256717 flatbuffer_export.cc:4160] Estimated count of arithmetic ops: 22.098 G  ops, equivalently 11.049 G  MACs
+W0000 00:00:1796619084.026989  256717 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1796619084.027020  256717 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+I0000 00:00:1796619084.027176  256717 reader.cc:83] Reading SavedModel from: /tmp/tmp9t_ppld_
+I0000 00:00:1796619084.027737  256717 reader.cc:52] Reading meta graph with tags { serve }
+I0000 00:00:1796619084.027744  256717 reader.cc:147] Reading SavedModel debug info (if present) from: /tmp/tmp9t_ppld_
+I0000 00:00:1796619084.032039  256717 loader.cc:236] Restoring SavedModel bundle.
+I0000 00:00:1796619084.068151  256717 loader.cc:220] Running initialization op on SavedModel bundle at path: /tmp/tmp9t_ppld_
+I0000 00:00:1796619084.076688  256717 loader.cc:471] SavedModel load for tags { serve }; Status: success: OK. Took 49518 microseconds.
+I0000 00:00:1796619084.389242  256717 flatbuffer_export.cc:4160] Estimated count of arithmetic ops: 629.547 M  ops, equivalently 314.774 M  MACs
+{
+  "tag": "v2",
+  "contract_version": "v0",
+  "files": {
+    "item_encoder_fp32": "item_encoder_v2_fp32.tflite",
+    "item_encoder_int8": "item_encoder_v2_int8.tflite",
+    "item_encoder_int4": "item_encoder_v2_int4.tflite",
+    "screen_layer_fp32": "screen_layer_v2_fp32.tflite",
+    "screen_layer_int8": "screen_layer_v2_int8.tflite"
+  },
+  "item_encoder_inputs": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "screen_layer_inputs": [
+    "vecs",
+    "layout",
+    "type_ids",
+    "mask"
+  ],
+  "shapes": {
+    "item": [
+      16,
+      64
+    ],
+    "screen": [
+      1,
+      130,
+      384
+    ]
+  }
+}
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{
+  "item_encoder_fp32_maxdiff": 1.9669532775878906e-06,
+  "item_encoder_fp32_cosine": 1.0000001192092896,
+  "screen_layer_fp32_maxdiff": 2.86102294921875e-06,
+  "screen_layer_fp32_decision_agreement": 1.0,
+  "item_encoder_int8_maxdiff": 0.08954495191574097,
+  "item_encoder_int8_cosine": 0.999262809753418,
+  "screen_layer_int8_maxdiff": 0.02485036849975586,
+  "screen_layer_int8_decision_agreement": 1.0,
+  "item_encoder_int4_maxdiff": 1.3666704893112183,
+  "item_encoder_int4_cosine": 0.8617034554481506,
+  "fp32_pass": true
+}
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+fp32  leak 0.087 ctx 0.190 over 0.250 F1 0.926 | 246.6 ms/screen
+int8  leak 0.087 ctx 0.190 over 0.250 F1 0.926 | 107.0 ms/screen
+int4  leak 0.087 ctx 0.190 over 0.432 F1 0.906 | 108.2 ms/screen
+saved results/form_tflite_v2.json
+| form_tflite_v1: encoder_fp32+screen_fp32 | 0.043 | 0.048 | 0.545 | 0.715 | 0.957 | 0.819 | [0.37, 0.66]
+| form_tflite_v1: encoder_int8+screen_int8 | 0.043 | 0.048 | 0.545 | 0.713 | 0.957 | 0.817 | [0.37, 0.66]
+| form_tflite_v1: encoder_int4+screen_int8 | 0.348 | 0.512 | 0.341 | 0.686 | 0.652 | 0.669 | [0.25, 0.42]
+| form_tflite_v2: encoder_fp32+screen_fp32 | 0.087 | 0.190 | 0.250 | 0.939 | 0.913 | 0.926 | [0.16, 0.34]
+| form_tflite_v2: encoder_int8+screen_int8 | 0.087 | 0.190 | 0.250 | 0.939 | 0.913 | 0.926 | [0.16, 0.34]
+| form_tflite_v2: encoder_int4+screen_int8 | 0.087 | 0.190 | 0.432 | 0.898 | 0.913 | 0.906 | [0.31, 0.52]
+total 269156
+drwxr-sr-x 2 priyankapuru_umass_edu pi_ece590d_690d_umass_edu     4096 Dec  7 04:51 .
+drwxr-sr-x 2 priyankapuru_umass_edu pi_ece590d_690d_umass_edu     4096 Dec  6 22:22 ..
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 89862052 Dec  7 02:23 item_encoder_v1_fp32.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 12294856 Dec  7 02:23 item_encoder_v1_int4.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 23463880 Dec  7 02:23 item_encoder_v1_int8.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 89862052 Dec  7 04:51 item_encoder_v2_fp32.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 12294856 Dec  7 04:51 item_encoder_v2_int4.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu 23463880 Dec  7 04:51 item_encoder_v2_int8.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu      630 Dec  7 02:23 manifest_v1.json
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu      630 Dec  7 04:51 manifest_v2.json
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu     1089 Dec  7 02:24 schema.json
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu  9547716 Dec  7 02:23 screen_layer_v1_fp32.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu  2520928 Dec  7 02:23 screen_layer_v1_int8.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu  9547716 Dec  7 04:51 screen_layer_v2_fp32.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu  2520928 Dec  7 04:51 screen_layer_v2_int8.tflite
+-rw-r--r-- 1 priyankapuru_umass_edu pi_ece590d_690d_umass_edu   231508 Dec  6 17:33 vocab.txt
