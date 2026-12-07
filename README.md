@@ -4,7 +4,7 @@
 Priyanka Purushotham · Rohit Bangalore Vijaya
 
 - Paper: [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source in [`paper/`](paper/))
-- Demo video: **ADD YOUTUBE LINK**
+- Demo video: [youtube.com/watch?v=gew0RjZUhOg](https://www.youtube.com/watch?v=gew0RjZUhOg)
 
 Mobile GUI agents send the phone's screen (the Android accessibility tree) to a cloud LLM at every step,
 including names, emails, balances and messages the task does not need. This project is a small model that runs
@@ -47,6 +47,8 @@ without task input 0.79.
 | Cached screen | 49 ms (median) |
 | Memory (PSS) | 188 MB |
 | CPU | 38% mean |
+
+All result files are in [`results/`](results/).
 
 ## What we implemented vs. what comes from libraries
 
@@ -100,12 +102,15 @@ android/privacyfilter/  Android library: Java/Kotlin on-device filter and parity
 configs/                Shared schema (classes, shapes) between Python and Android
 prompts/                Teacher prompt
 requirements/           One requirements file per environment
-data/                   Form Lab test set, a captured screen used by the tests, human-review files
+data/
+  form/                 Form Lab test set (16 screens)
+  human_test/           Human-reviewed test set (test_human.jsonl), its labels and the screens given to the tool
+  captures/             A captured phone screen used by the tests
 tools/                  Labelling page
 tests/                  Python unit tests
 paper/                  Workshop paper (LaTeX + PDF)
-results/                Result JSON files
-models/                 Deployed int8 models and vocabulary
+results/                Result JSON files and the Base+Forms training log
+models/                 Deployed int8 models (Base+Forms) and vocabulary
 ```
 
 ## Setup
@@ -121,8 +126,49 @@ Python 3.12. Each stage has its own requirements file:
 
 ```bash
 pip install -r requirements/base.txt
-python -m pytest -q          # 21 tests (pytest.ini sets the test naming)
+python -m pytest -q
 ```
+
+## Tests
+
+### Python unit tests (21, `tests/`)
+
+They run on a CPU in about a minute and need no downloads: they use a captured phone screen
+(`data/captures/`), a small vocabulary and a randomly initialised student. `pytest.ini` sets the test naming.
+
+| File | What it checks |
+|---|---|
+| `testData.py` | Parsing a captured accessibility tree and a uiautomator XML dump into items; item serialization stays stable; JSONL write/read round trip; Form Lab rule labels; fake-PII injection and its labels; the app-level train/val/test split is deterministic |
+| `testAndroidControl.py` | Converting an AndroidControl accessibility forest into a screen |
+| `testModel.py` | Tokenizer rules (segment caps, special tokens) and loading the full vocabulary; feature tensors (positions, layout, type ids, mask); student parameter count; a short training run; folding the thresholds into the head biases gives exactly the same decisions as the threshold rule; synthetic-form labels |
+| `testTeacherMetrics.py` | The teacher prompt contains the screen; output parsing and validation; soft probabilities from log-probabilities; labelling with retry and a cache that is invalidated when a screen changes (with a fake LLM backend); leakage, over-redaction and F1 on a hand-checked example |
+
+### Java ↔ Python parity tests (`android/privacyfilter/src/test/`)
+
+The phone must feed the models exactly what training did. These checks run the Java code on fixtures produced by
+the Python code and compare the results; no Android device is needed.
+
+| Check | Result |
+|---|---|
+| `ParityCheck`: WordPiece tokenization | 505 / 505 texts identical |
+| `ParityCheck`: item segments (item, context) | 239 / 239 identical |
+| `ParityCheck`: encoder inputs (ids, mask, segment ids) | 253 / 253 identical |
+| `ParityCheck`: layout feature rows | 910 / 910 identical |
+| `BuildCheck`: accessibility nodes → screen items | 3 / 3 screens identical |
+
+```bash
+cd android/privacyfilter
+mkdir -p /tmp/pfc && javac -d /tmp/pfc $(ls src/main/java/edu/umass/privacyfilter/*.java | grep -v PrivacyFilter.java) src/test/java/edu/umass/privacyfilter/*.java
+R=src/test/resources/parity
+java -cp /tmp/pfc edu.umass.privacyfilter.ParityCheck $R/vocab_test.txt $R/tok_cases.tsv $R/screens.tsv
+java -cp /tmp/pfc edu.umass.privacyfilter.BuildCheck $R/build.tsv
+```
+
+### Model export parity
+
+`python -m pf.export.parity --ckpt <checkpoint> --dir models --tag v2` runs the exported LiteRT models against
+PyTorch on the same inputs and reports the largest difference, cosine similarity and decision agreement per
+precision (fp32: identical; int8: cosine 0.9993, same decision on every item; int4: cosine 0.86).
 
 ## Reproducing the pipeline
 
@@ -135,27 +181,26 @@ All experiments ran on the Unity cluster with the jobs in `scripts/cluster/`. Se
 | `01_pilot.sbatch` | Pilot screens with one fake-PII copy each, split 80/10/10 by app |
 | `02_teacher.sbatch` | Teacher labels (`MODE=form` scores the teacher on Form Lab; `MODE=pilot` labels the splits) |
 | `03_detectors.sbatch` | Detector votes and label merge (teacher + span-level fake-PII repair) |
-| `04_train.sbatch` | Student v1 and ablations (`no_task`, `no_context`, `teacher_only`), evaluation |
+| `04_train.sbatch` | Base student and ablations (`no_task`, `no_context`, `teacher_only`), evaluation |
 | `05_export.sbatch` | TFLite fp32/int8/int4, parity, Form Lab accuracy per precision, CPU benchmark |
 | `06_recal.sbatch` | Threshold recalibration study (validation only vs. validation + Form Lab) |
-| `07_train_forms.sbatch` | Student v2 with 1,200 synthetic forms, no-task ablation, export of v2 |
-| `08_mine.sbatch`, `09_v3.sbatch` | Optional: mine real form-like screens and train v3 (not reported in the paper) |
+| `07_train_forms.sbatch` | Base+Forms student with 1,200 synthetic forms, no-task ablation, export |
+| `08_mine.sbatch`, `09_v3.sbatch` | Optional: mine real form-like screens and retrain (not reported in the paper) |
 
 Example: `sbatch scripts/cluster/04_train.sbatch`.
 
 ### Human-reviewed test set
 
-1. The test split was hand labelled: sensitivity from the teacher, and need labels from the team members'
-   written rules.
-2. One annotator reviewed every screen in `tools/labelTool.html`.
-3. Build and evaluate the test set:
+The test set is in `data/human_test/test_human.jsonl`; every screen was reviewed in `tools/labelTool.html`
+(Section 6 of the paper describes how the labels were produced). To rebuild it from the reviewed labels and
+evaluate a model:
 
 ```bash
-python scripts/data/applyHandLabels.py --screens data/teacher/test.jsonl --labels hand_labels.json \
-    --out data/handlabel/test_human.jsonl
+python scripts/data/applyHandLabels.py --screens data/human_test/to_label.jsonl --labels data/human_test/hand_labels.json \
+    --out data/human_test/test_human.jsonl
 python scripts/eval/evalStudentForm.py --ckpt checkpoints/student_full.pt --vocab models/vocab.txt \
-    --testset data/handlabel/test_human.jsonl --out results/human_student_full.json
-python scripts/eval/runFormBaselines.py --testset data/handlabel/test_human.jsonl --out results/human_baselines.json
+    --testset data/human_test/test_human.jsonl --out results/human_student_full.json
+python scripts/eval/runFormBaselines.py --testset data/human_test/test_human.jsonl --out results/human_baselines.json
 ```
 
 ## Running on Android
@@ -166,19 +211,10 @@ python scripts/eval/runFormBaselines.py --testset data/handlabel/test_human.json
 2. Add the service from `AndroidManifest.snippet.xml` and the LiteRT dependency from `build.gradle.snippet.kts`.
    The `.tflite` files must stay uncompressed.
 3. Put `item_encoder_v1_int8.tflite`, `screen_layer_v1_int8.tflite` and `vocab.txt` in `app/src/main/assets/`.
-   The deployed v2 weights are shipped under these file names; copy `models/*_v2_int8.tflite` and rename `v2` to `v1`.
+   The deployed Base+Forms weights are shipped under these file names: copy `models/*_v2_int8.tflite` and rename
+   `v2` to `v1`.
 4. Enable **Privacy filter** under Settings → Accessibility. The overlay shows the filtered tree and the latency
    per screen.
-
-Java parity check (no Android device needed):
-
-```bash
-cd android/privacyfilter
-mkdir -p /tmp/pfc && javac -d /tmp/pfc $(ls src/main/java/edu/umass/privacyfilter/*.java | grep -v PrivacyFilter.java) src/test/java/edu/umass/privacyfilter/*.java
-R=src/test/resources/parity
-java -cp /tmp/pfc edu.umass.privacyfilter.ParityCheck $R/vocab_test.txt $R/tok_cases.tsv $R/screens.tsv
-java -cp /tmp/pfc edu.umass.privacyfilter.BuildCheck $R/build.tsv
-```
 
 Phone measurements (adb, phone connected over USB):
 
@@ -191,8 +227,8 @@ python scripts/device/phoneMeasure.py --package <app package> --seconds 90 --out
 - [AndroidControl](https://github.com/google-research/google-research/tree/master/android_control)
   provides the screens. They are downloaded by `scripts/cluster/downloadAc.sh` and are not in this repository.
 - All personal data in Form Lab, the synthetic forms and the fake-PII copies is generated.
-- The test labels were added by the team members.
-  
+- The test labels were reviewed screen by screen by a team member; the paper describes how they were produced.
+
 ## Team contributions
 
 - **Rohit Bangalore Vijaya:** TreeInspector accessibility app, Form Lab page, Android integration of the LiteRT
