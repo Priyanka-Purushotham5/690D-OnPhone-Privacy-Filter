@@ -7,15 +7,15 @@ Priyanka Purushotham · Rohit Bangalore Vijaya
 - Demo video: [youtube.com/watch?v=gew0RjZUhOg](https://www.youtube.com/watch?v=gew0RjZUhOg)
 
 Mobile GUI agents send the phone's screen (the Android accessibility tree) to a cloud LLM at every step,
-including names, emails, balances and messages the task does not need. This project is a small model that runs
-**on the phone** and, given the screen and the user's task, hides every item that is **sensitive and not needed
-for the task** before anything leaves the device.
+including names, emails, balances and messages the task does not need. This project develops a small model that runs
+**on the phone** and uses the screen and the user's task to identify and hide sensitive items that are not needed
+for the task before the filtered screen leaves the device. Password fields are always hidden, regardless of the model's predictions.
 
 ```
 accessibility tree + task ──► serialize items ──► item encoder (MiniLM, int8, cached per item)
                                                         │
                                                         ▼
-                         cloud agent ◄── hide if sensitive ∧ ¬needed ◄── screen layer (2-layer transformer, int8)
+                         cloud agent ◄── hide if (sensitive ∧ ¬needed) ∨ password ◄── screen layer (2-layer transformer, int8)
 ```
 
 ## Results
@@ -26,27 +26,57 @@ Human-reviewed test set: 186 screens from apps never seen in training, 4,842 ite
 |---|---|---|---|---|
 | Presidio | 0.39 | 0.19 | 0.23 | 0.22 |
 | GLiNER-PII-edge | 0.37 | 0.47 | 0.27 | 0.23 |
-| **Base student (ours, 25M params, int8)** | **0.22** | **0.29** | **0.035** | **0.80** |
-| Base+Forms student (ours, + synthetic forms) | 0.19 | 0.31 | 0.039 | 0.76 |
+| Oracle, task-unaware | 0.00 | 0.00 | 0.06 | 0.96 |
+| **BASE student (ours, 25M params)** | **0.22** | **0.29** | **0.035** | **0.80** |
+| BASE+FORMS student | 0.19 | — | 0.039 | 0.76 |
 | Teacher, Qwen3-14B-AWQ | 0.18 | 0.28 | 0.018 | 0.86 |
+
+The 25M-parameter student has approximately 560 times fewer parameters than the 14B teacher. The dash indicates a metric not reported in the paper.
 
 Leakage is the share of should-hide items that were shown. Over-redaction is the share of task-needed items that were hidden.
 
 **Ablations** (human test set, F1): full 0.80 · without fake-PII label repair 0.75 · without screen context 0.66 ·
 without task input 0.79.
-**Form Lab web form, over-redaction:** Base 0.545 → Base+Forms 0.250; Base+Forms without the task input stays at 0.545.
 
-**Quantization (Form Lab):** int8 matches fp32 (F1 0.926 vs 0.926, encoder cosine 0.9993). It is 3.8× smaller
-(89.9 → 23.5 MB). Int4 raises over-redaction from 0.25 to 0.43.
+### Form Lab web-form evaluation (16 screens)
 
-**On a Nothing Phone (2a)** (Dimensity 7200 Pro, Android 16, int8, CPU), over 91 runs:
+| Model | Leakage ↓ | Over-redaction ↓ | F1 ↑ |
+|---|---:|---:|---:|
+| BASE | 0.043 | 0.545 | 0.82 |
+| BASE, recalibrated with Form Lab | 0.266 | 0.432 | 0.75 |
+| **BASE+FORMS** | **0.087** | **0.250** | **0.93** |
+| BASE+FORMS, no task input | 0.087 | 0.545 | 0.89 |
+| BASE+FORMS, int8 LiteRT | 0.087 | 0.250 | 0.93 |
+| BASE+FORMS, int4 encoder | 0.087 | 0.432 | 0.91 |
+| Teacher | 0.033 | 0.000 | 0.98 |
 
-| Measurement | Value |
-|---|---|
-| New screen | 776 ms (median) |
-| Cached screen | 49 ms (median) |
-| Memory (PSS) | 188 MB |
-| CPU | 38% mean |
+Retraining with 1,200 synthetic web forms reduces over-redaction from 54.5% to 25.0% and improves F1 from
+0.82 to 0.93. Without task input, over-redaction remains at 54.5%, demonstrating the importance of task awareness
+on web forms. On native apps, however, retraining reduces leakage while lowering F1 from 0.80 to 0.76.
+Form Lab is a single-layout, same-domain stress test; its post-retraining results are likely optimistic.
+
+**Quantization (Form Lab):** Int8 LiteRT preserves accuracy for BASE (F1 0.817 vs. 0.819 for fp32) and produces
+identical results for BASE+FORMS. The int8 encoder has a cosine similarity of 0.9993 with fp32 and is 3.8× smaller
+(89.9 to 23.5 MB). Int4 reduces cosine similarity to 0.86, increases BASE leakage from 4.3% to 34.8%, and
+increases BASE+FORMS over-redaction from 25.0% to 43.2%.
+
+**On a Nothing Phone (2a)** (Dimensity 7200 Pro, Android 16, int8, CPU), over 91 runs while scrolling Form Lab for 90 s:
+
+| Measurement | Median | p90 |
+|---|---:|---:|
+| New screen, total | 776 ms | 793 ms |
+| Item encoder (new screen) | 747 ms | 763 ms |
+| Cached screen, total | 49 ms | 55 ms |
+| Screen layer | 28 ms | 30 ms |
+
+| Other measurement | Value |
+|---|---:|
+| Throughput | 3.9 screens/s |
+| App memory (PSS / native heap) | 188 / 67 MB |
+| CPU usage (mean / p90) | 38% / 103% |
+
+Caching individual item encodings makes filtering approximately 16× faster for cached screens and avoids about
+97% of the computation for unchanged items.
 
 All result files are in [`results/`](results/).
 
@@ -57,19 +87,19 @@ MiniLM weights, LLM serving, TFLite conversion and runtime, fake-data generation
 
 | Our contribution | Where |
 |---|---|
-| Task-aware formulation: two heads, *sensitive* (6 classes) and *needed*, with the rule "hide ⇔ sensitive ∧ ¬needed" | `pf/model/student.py`, `pf/eval/metrics.py` |
+| Task-aware formulation: two heads, *sensitive* (6 classes) and *needed*, with the rule "hide ⇔ (sensitive ∧ ¬needed) ∨ password" | `pf/model/student.py`, `pf/eval/metrics.py` |
 | Two-level student for incremental inference: per-item encoder whose outputs are cached, plus a screen-level transformer with task/summary tokens, type embeddings and layout features | `pf/model/student.py`, `pf/model/features.py`, `pf/data/serialize.py` |
 | Item serialization as a sentence pair (item, local context) so the encoder links a value to its field label | `pf/data/serialize.py`, `pf/tokenize.py` |
 | Distillation pipeline: teacher prompt, soft labels from token log-probabilities, JSON validation and retry | `prompts/teacher_prompt_v1.txt`, `pf/teacher/label.py`, `scripts/teacher/runTeacher.py` |
 | Fake-PII augmentation with span-level label repair (injected values are known to be sensitive) | `pf/data/synthPii.py`, `scripts/data/mergeLabels.py` |
-| Synthetic web-form generator with task-dependent rule labels, used to fix the form domain gap | `pf/data/synthForms.py`, `scripts/data/buildSynthForms.py` |
+| Synthetic web-form generator with task-dependent rule labels, used to reduce the form domain gap | `pf/data/synthForms.py`, `scripts/data/buildSynthForms.py` |
 | Training: class-weighted KL + BCE, per-epoch threshold calibration, folding the thresholds into the head biases so the phone uses a fixed 0.5 rule | `pf/train/train.py`, `scripts/train/recalibrate.py` |
 | Metrics: leakage, contextual leakage, over-redaction, bootstrap CIs over screens | `pf/eval/metrics.py` |
 | Export of the two models as separate fixed-shape LiteRT graphs (fp32 / int8 / int4) and a parity check against PyTorch | `pf/export/toLitert.py`, `pf/export/parity.py` |
 | On-device runtime in Java: WordPiece tokenizer matching the Hugging Face Rust normalizer, serializer, screen builder, encoder with LRU cache, filter, AccessibilityService overlay | `android/privacyfilter/` |
 | Java ↔ Python parity tests (tokens, segments, encoder inputs, layout rows, screens) | `android/privacyfilter/src/test/` |
 | Evaluation sets: Form Lab rule labels, human-review tool | `pf/data/formLabels.py`, `tools/labelTool.html` |
-| Phone measurement over adb: latency from logcat, memory, CPU, battery | `scripts/device/phoneMeasure.py` |
+| Phone measurement over adb: latency from logcat, memory and CPU | `scripts/device/phoneMeasure.py` |
 
 | Library | Used for |
 |---|---|
@@ -97,8 +127,9 @@ scripts/
   eval/                 Evaluate the student and baselines, summarize results
   export/               LiteRT CPU benchmark, Android contract fixtures
   device/               Phone measurement over adb, laptop demo
-  cluster/              Slurm jobs that ran the full pipeline on the Unity cluster, in order 00-09
-android/privacyfilter/  Android library: Java/Kotlin on-device filter and parity tests
+  cluster/              Slurm jobs for the experimental pipeline and optional follow-up experiments
+android/TreeInspector/  Android app used for the demo: accessibility service, overlay, Form Lab host
+android/privacyfilter/  On-device filter as a standalone module, with parity tests
 configs/                Shared schema (classes, shapes) between Python and Android
 prompts/                Teacher prompt
 requirements/           One requirements file per environment
@@ -178,22 +209,28 @@ All experiments ran on the Unity cluster with the jobs in `scripts/cluster/`. Se
 | Job | What it does |
 |---|---|
 | `00_setup.sbatch` | Virtual environments, MiniLM vocabulary, first 3 AndroidControl shards |
-| `01_pilot.sbatch` | Pilot screens with one fake-PII copy each, split 80/10/10 by app |
+| `01_pilot.sbatch` | Pilot screens with one fake-PII copy where possible, split 80/10/10 by app |
 | `02_teacher.sbatch` | Teacher labels (`MODE=form` scores the teacher on Form Lab; `MODE=pilot` labels the splits) |
-| `03_detectors.sbatch` | Detector votes and label merge (teacher + span-level fake-PII repair) |
+| `03_detectors.sbatch` | Rule-detector experiments and teacher-label merge with span-level fake-PII repair |
 | `04_train.sbatch` | Base student and ablations (`no_task`, `no_context`, `teacher_only`), evaluation |
 | `05_export.sbatch` | TFLite fp32/int8/int4, parity, Form Lab accuracy per precision, CPU benchmark |
 | `06_recal.sbatch` | Threshold recalibration study (validation only vs. validation + Form Lab) |
 | `07_train_forms.sbatch` | Base+Forms student with 1,200 synthetic forms, no-task ablation, export |
 | `08_mine.sbatch`, `09_v3.sbatch` | Optional: mine real form-like screens and retrain (not reported in the paper) |
 
+The planned majority vote was abandoned because only one detector ran on the cluster.
+
 Example: `sbatch scripts/cluster/04_train.sbatch`.
 
 ### Human-reviewed test set
 
-The test set is in `data/human_test/test_human.jsonl`; every screen was reviewed in `tools/labelTool.html`
-(Section 6 of the paper describes how the labels were produced). To rebuild it from the reviewed labels and
-evaluate a model:
+The test set contains 186 screens from held-out apps and 4,842 items, of which 204 should be hidden and 282 are
+needed. Sensitivity labels were prefilled by the teacher and subsequently reviewed and corrected by a human
+annotator wherever necessary. Need labels were manually added and reviewed by the same annotator using
+`tools/labelTool.html` and written annotation rules. The resulting annotations serve as the ground truth for the
+human test evaluation and are stored in `data/human_test/test_human.jsonl`.
+
+To rebuild it from the reviewed labels and evaluate a model:
 
 ```bash
 python scripts/data/applyHandLabels.py --screens data/human_test/to_label.jsonl --labels data/human_test/hand_labels.json \
@@ -205,16 +242,21 @@ python scripts/eval/runFormBaselines.py --testset data/human_test/test_human.jso
 
 ## Running on Android
 
-`android/privacyfilter/` is a drop-in module. We integrated it into Rohit's TreeInspector app.
+`android/TreeInspector/` is the complete Android Studio app used for the demo and the phone measurements (by Rohit
+Bangalore Vijaya). It contains the accessibility service with the privacy-filter overlay, a WebView host for the Form Lab page
+(`FormLabActivity`), and the deployed Base+Forms int8 models in `app/src/main/assets/` (identical to
+`models/*_v2_int8.tflite`, stored under the `v1` file names the service loads). The Form Lab test page itself is
+hosted at [rohit-b-v.github.io/690D_controlled_form](https://rohit-b-v.github.io/690D_controlled_form/).
 
-1. Copy `src/main/java/edu/umass/privacyfilter/` and the `res/` files into the app.
-2. Add the service from `AndroidManifest.snippet.xml` and the LiteRT dependency from `build.gradle.snippet.kts`.
-   The `.tflite` files must stay uncompressed.
-3. Put `item_encoder_v1_int8.tflite`, `screen_layer_v1_int8.tflite` and `vocab.txt` in `app/src/main/assets/`.
-   The deployed Base+Forms weights are shipped under these file names: copy `models/*_v2_int8.tflite` and rename
-   `v2` to `v1`.
-4. Enable **Privacy filter** under Settings → Accessibility. The overlay shows the filtered tree and the latency
-   per screen.
+1. Open `android/TreeInspector/` in Android Studio and run the `app` configuration on a phone (Android 7.0+).
+2. Enable **Privacy filter** under Settings → Accessibility.
+3. Open the Form Lab page in Chrome and pick a task; the overlay shows what the cloud agent would receive, with the
+   latency per screen.
+
+`android/privacyfilter/` holds the same on-device filter as a standalone module, with the Java ↔ Python parity tests
+(see [Tests](#tests)). To add the filter to another app, copy its `src/main/java/edu/umass/privacyfilter/` and `res/`
+files, add the service from `AndroidManifest.snippet.xml` and the LiteRT dependency from `build.gradle.snippet.kts`
+(the `.tflite` files must stay uncompressed), and put the models and `vocab.txt` in `app/src/main/assets/`.
 
 Phone measurements (adb, phone connected over USB):
 
@@ -227,11 +269,12 @@ python scripts/device/phoneMeasure.py --package <app package> --seconds 90 --out
 - [AndroidControl](https://github.com/google-research/google-research/tree/master/android_control)
   provides the screens. They are downloaded by `scripts/cluster/downloadAc.sh` and are not in this repository.
 - All personal data in Form Lab, the synthetic forms and the fake-PII copies is generated.
-- The test labels were reviewed screen by screen by a team member; the paper describes how they were produced.
+- The teacher supplies labels for all three AndroidControl splits. For the human-reviewed test set, teacher-prefilled
+  sensitivity labels were reviewed and corrected, while need labels were manually added and reviewed by a team member.
 
 ## Team contributions
 
-- **Rohit Bangalore Vijaya:** TreeInspector accessibility app, Form Lab page, Android integration of the LiteRT
+- **Rohit Bangalore Vijaya:** TreeInspector accessibility app (`android/TreeInspector/`), Form Lab page, Android integration of the LiteRT
   models and overlay, on-device measurements, demo video.
 - **Priyanka Purushotham:** Data pipeline and labels, teacher labelling, metrics and baselines, student
   architecture and training, export and quantization, Java tokenizer/serializer, parity tests, human-reviewed
