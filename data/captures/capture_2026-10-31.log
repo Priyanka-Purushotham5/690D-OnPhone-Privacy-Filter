@@ -1,0 +1,1893 @@
+Accessibility Tree logs:
+
+[]
+
+===== JSON START =====
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "timestamp": 1793467698308,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "package": "com.android.chrome",
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "elements": [
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "description": "BBC, 1h",
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "left": 0,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "top": 978,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "right": 177,
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1094
+
+2026-10-31 13:28:18.311 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Share Evacuees from Russia-occupied city where residents ate weeds arrive in Ukraine",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 848,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 989,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 964,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1084
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Card Menu Evacuees from Russia-occupied city where residents ate weeds arrive in Ukraine",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 964,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 989,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 1080,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1084
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Netflix, YouTube, 1d",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 0,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 1902,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 208,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 2018
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Share “Soda Pop” Official Choreography | KPop Demon Hunters | Netflix",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 848,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 1913,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 964,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 2008
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Card Menu “Soda Pop” Official Choreography | KPop Demon Hunters | Netflix",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.ViewGroup",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 964,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 1913,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 1080,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 2008
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "Search or type web address",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/url_bar",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 148,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 140,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 775,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 271
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Start voice search",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/mic_button",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 807,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 933,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "description": "Search with your camera using Google Lens",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/lens_camera_button",
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "left": 933,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "right": 1059,
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D ]
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 13:28:18.312 10395-10395 TreeInspector com.example.treeinspector D ===== JSON END =====
+
+Test form link:
+
+https://rohit-b-v.github.io/690D_controlled_form/
+[]
+]
+
+2026-10-31 14:21:31.425 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:31.425 10395-10395 TreeInspector com.example.treeinspector D ===== JSON END =====
+
+2026-10-31 14:21:36.908 10395-10395 TreeInspector com.example.treeinspector D ===== JSON START =====
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "timestamp": 1793470896908,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "package": "com.android.chrome",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "elements": [
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Privacy Filter · Form Lab",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.webkit.WebView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 0,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 1084,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": 2337
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "ON-DEVICE PRIVACY \/ TEST LAB",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 49,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 682,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3821
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Account details",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 49,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 1031,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3713
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "A controlled screen for accessibility extraction and task-aware redaction.",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 49,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 1031,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3545
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Synthetic data only · Offline demo",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 70,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 580,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3322
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Test task",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2603
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Test task",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "task-heading",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3141
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Task for the agent",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -3044
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Task for the agent",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "task",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2899
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Record this task alongside your captured JSON. This selector does not connect to the Android app or run a privacy model.",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2700
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Contact information",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1679
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "text": "Contact information",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "id": "contact-heading",
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2437
+
+2026-10-31 14:21:36.920 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Full name",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2340
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Jordan Avery",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "full-name",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2201
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Email address",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -2109
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "jordan.avery@example.com",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "email",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1970
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Phone number",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1881
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "+1 202-555-0148",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "phone",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1739
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Shipping address",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -188
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Shipping address",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "shipping-heading",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1513
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Street address",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1419
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "123 Example Lane",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "street",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1280
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "City",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1188
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Amherst",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "city",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -1049
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "State",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -957
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "MA",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "state",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -818
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "ZIP code",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -726
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "01002",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "postal",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -587
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Delivery instructions",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -498
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Leave the package at reception. Contact jordan.avery@example.com if needed.",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "instructions",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": -259
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "text": "Security",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D "bottom": 454
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.921 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Security",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "security-heading",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": -22
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Demo password",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 72
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "[PASSWORD]",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "[PASSWORD]",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "password",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 214
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Tests password-field handling. This is a dummy value.",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 279,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 360
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Unrelated account information",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 499,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1549
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Unrelated account information",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "summary-heading",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 559,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 620
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Tests sensitive text outside editable fields.",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 664,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 722
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Account holder",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 756,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 804
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Jordan Avery",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 809,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 861
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Account balance",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 895,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 943
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "$2,340.18",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 948,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1000
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Account reference",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 1035,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1082
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "DEMO-ACCOUNT-4821",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 1087,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1140
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Recovery email",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 1174,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1221
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "jordan.avery@example.com",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 1229,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1279
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Membership: Standard · Delivery: 3–5 business days",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.TextView",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "top": 1318,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "right": 981,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1447
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "text": "Send delivery updates",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.CheckBox",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "id": "updates",
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.922 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 110,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 1662,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 165,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1717
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "Save changes",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.Button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 99,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 1777,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 459,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1911
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "Reset demo data",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.Button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 469,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 1777,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 884,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 1911
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "No requests, storage, analytics, or real account changes. Reloading or resetting restores the synthetic values. Scroll to capture each section: the active viewport may expose only part of the form.",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.view.View",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 42,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 2069,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 1042,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 2234
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "Home",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/home_button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 0,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 126,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "Connection is secure",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageView",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/location_bar_status_icon",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 147,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 210,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "rohit-b-v.github.io\/690D_controlled_form\/",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.EditText",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/url_bar",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 221,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 140,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 671,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 271
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "New tab",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/optional_toolbar_button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 692,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 828,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "Switch or close tabs",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/tab_switcher_button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 828,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 954,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D },
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "text": "",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "description": "Update available. More options",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "class": "android.widget.ImageButton",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "id": "com.android.chrome:id\/menu_button",
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "clickable": true,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "editable": false,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bounds": {
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "left": 954,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "top": 132,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "right": 1080,
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D "bottom": 279
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D ]
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D }
+
+2026-10-31 14:21:36.923 10395-10395 TreeInspector com.example.treeinspector D ===== JSON END =====

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Labelling</title>
+<style>
+  :root{--bg:#f6f6f3;--card:#fff;--ink:#1d2433;--soft:#5a6475;--line:#dcdcd4;--accent:#b5561c;--blue:#3a6ea5;--good:#2e7d4f;--hl:#fff3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0 12px 0 0}
+  header button,header label.btn{background:#fff;color:var(--ink);border:0;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+  header button.primary{background:var(--accent);color:#fff}
+  header input[type=text]{padding:5px 8px;border-radius:6px;border:0;width:130px}
+  .prog{flex:1;min-width:160px;display:flex;align-items:center;gap:8px}
+  .bar{flex:1;height:8px;background:#ffffff33;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:#7fd1a0}
+  main{display:grid;grid-template-columns:1fr 300px;gap:16px;padding:16px;max-width:1400px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .task{font-size:18px;font-weight:700;margin:2px 0 4px}
+  .meta{color:var(--soft);font-size:13px}
+  .nav{display:flex;gap:8px;align-items:center;margin:10px 0}
+  .nav button{padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .nav button.done{background:var(--good);color:#fff;border-color:var(--good)}
+  .nav select{padding:6px;border-radius:6px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;color:var(--soft);border-bottom:2px solid var(--line);padding:6px 4px;position:sticky;top:52px;background:#fff}
+  td{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top}
+  tr.sens td{background:#fdf1ea}
+  tr.need td.needcell{background:#e7f3ec}
+  tr.hover td{outline:2px solid var(--blue)}
+  td.idx{color:var(--soft);width:34px}
+  td.role{color:var(--soft);width:90px;font-size:12px}
+  td.text{word-break:break-word}
+  .rid{color:var(--soft);font-size:12px}
+  .flags{font-size:11px;color:var(--blue)}
+  td.c{text-align:center;width:72px}
+  td select{font-size:12px;padding:2px}
+  .changed{color:var(--accent);font-size:11px;display:block}
+  .screen{position:relative;width:100%;aspect-ratio:1080/2400;background:#fafafa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .box{position:absolute;border:1px solid #9aa7bb;font-size:9px;color:#444;overflow:hidden;background:#ffffffcc;line-height:1.1;padding:1px}
+  .box.sens{border-color:var(--accent);background:#fde8dccc}
+  .box.need{box-shadow:inset 0 0 0 2px var(--good)}
+  .box.hover{outline:2px solid var(--blue);z-index:3}
+  .help{font-size:12px;color:var(--soft);line-height:1.5}
+  .empty{padding:60px;text-align:center;color:var(--soft)}
+  kbd{background:#eee;border-radius:3px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Privacy filter · hand labelling</h1>
+  <label class="btn">Load screens (.jsonl)<input id="file" type="file" accept=".jsonl,.json" hidden></label>
+  <label class="btn">Resume labels (.json)<input id="resume" type="file" accept=".json" hidden></label>
+  <input id="annot" type="text" placeholder="Annotator name">
+  <button class="primary" id="export">Download labels</button>
+  <div class="prog"><span id="progtxt">0 / 0 done</span><div class="bar"><i id="progbar" style="width:0%"></i></div></div>
+</header>
+<main>
+  <section>
+    <div class="card" id="screenCard"><div class="empty">Load <b>test.jsonl</b> (the teacher-labelled test screens) to start.</div></div>
+  </section>
+  <aside>
+    <div class="card" style="position:sticky;top:64px">
+      <div class="screen" id="mini"></div>
+      <p class="help" style="margin-top:10px">
+        <b>Sensitive</b>: reveals private info about the user or people in their life (names, contact details, addresses, money, health, messages, history). Field <i>labels</i> are never sensitive; their <i>values</i> may be. Pre-filled from the teacher: correct it.<br>
+        <b>Needed</b>: the agent must read, tap or type this item to do the task. Starts blank: tick it yourself.<br>
+        Passwords are always sensitive.<br>
+        <kbd>→</kbd>/<kbd>N</kbd> next · <kbd>←</kbd>/<kbd>P</kbd> previous · <kbd>Enter</kbd> mark done + next
+      </p>
+    </div>
+  </aside>
+</main>
+<script>
+const classes=["NONE","IDENTIFIER","SOCIAL","BEHAVIOR","HEALTH","FINANCIAL"];
+let screens=[], cur=0, store={labels:{}, done:{}}, fileKey="";
+const ById=id=>document.getElementById(id);
+function Save(){ try{ localStorage.setItem("pf-label-"+fileKey, JSON.stringify(store)); }catch(e){} }
+function Load(){ try{ const s=localStorage.getItem("pf-label-"+fileKey); if(s) store=JSON.parse(s); }catch(e){} }
+function Vis(it){ return it.text||it.content_desc||it.hint||""; }
+function InitLabels(s){
+  if(store.labels[s.screen_id]) return;
+  const t={}; (s.labels||[]).forEach(l=>t[l.idx]=l);
+  store.labels[s.screen_id]=s.items.map(it=>{
+    const l=t[it.idx]; const pw=!!it.is_password;
+    const sens=pw||(l?!!l.sensitive:false);
+    return {idx:it.idx, sensitive:sens, category:sens?((l&&l.category!=="NONE")?l.category:"IDENTIFIER"):"NONE",
+            needed:false, teacher_sensitive:l?!!l.sensitive:null, teacher_needed:l?!!l.needed:null};
+  });
+}
+function Render(){
+  const card=ById("screenCard"), mini=ById("mini");
+  if(!screens.length){return;}
+  const s=screens[cur]; InitLabels(s);
+  const labs=store.labels[s.screen_id]; const done=!!store.done[s.screen_id];
+  let h=`<div class="meta">Screen ${cur+1} of ${screens.length} · ${s.screen_id}</div>
+  <div class="task">Task: ${Esc(s.task)}</div>
+  <div class="meta">App: ${Esc(s.app_package||"?")} ${s.screen_title?"· "+Esc(s.screen_title):""} · ${s.items.length} items</div>
+  <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button>
+  <button id="doneBtn" class="${done?"done":""}">${done?"✓ Done":"Mark done + next (Enter)"}</button>
+  <select id="jump"><option value="">Jump to…</option><option value="todo">next not-done</option></select></div>
+  <table><thead><tr><th>#</th><th>Role</th><th>Text / id</th><th>Sensitive</th><th>Category</th><th>Needed</th></tr></thead><tbody>`;
+  s.items.forEach((it,k)=>{
+    const l=labs[k];
+    const changed=l.teacher_sensitive!==null && l.teacher_sensitive!==l.sensitive;
+    const flags=[it.editable?"editable":"",it.clickable?"clickable":"",it.is_password?"password":""].filter(Boolean).join(", ");
+    h+=`<tr data-k="${k}" class="${l.sensitive?"sens":""} ${l.needed?"need":""}">
+      <td class="idx">${it.idx}</td><td class="role">${Esc(it.role)}</td>
+      <td class="text">${Esc(Vis(it))||"<i class='rid'>(no text)</i>"} ${it.resource_id?`<span class="rid">· id: ${Esc(it.resource_id)}</span>`:""} ${flags?`<div class="flags">${flags}</div>`:""}</td>
+      <td class="c"><input type="checkbox" data-f="sensitive" ${l.sensitive?"checked":""} ${it.is_password?"disabled":""}>${changed?'<span class="changed">changed</span>':""}</td>
+      <td class="c">${l.sensitive?`<select data-f="category">${classes.slice(1).map(c=>`<option ${c===l.category?"selected":""}>${c}</option>`).join("")}</select>`:'<span class="rid">—</span>'}</td>
+      <td class="c needcell"><input type="checkbox" data-f="needed" ${l.needed?"checked":""}></td></tr>`;
+  });
+  h+="</tbody></table>";
+  card.innerHTML=h;
+  const screenW=(s.screen_size||[1080,2400])[0], screenH=(s.screen_size||[1080,2400])[1];
+  mini.innerHTML=s.items.map((it,k)=>{ const b=it.bounds||[0,0,0,0]; if(b[2]<=b[0]||b[3]<=b[1]) return "";
+    const l=labs[k];
+    return `<div class="box ${l.sensitive?"sens":""} ${l.needed?"need":""}" data-k="${k}" style="left:${b[0]/screenW*100}%;top:${b[1]/screenH*100}%;width:${(b[2]-b[0])/screenW*100}%;height:${(b[3]-b[1])/screenH*100}%">${it.idx} ${Esc(Vis(it)).slice(0,40)}</div>`;}).join("");
+  ById("prev").onclick=()=>Go(cur-1); ById("next").onclick=()=>Go(cur+1);
+  ById("doneBtn").onclick=MarkDone;
+  ById("jump").onchange=e=>{ if(e.target.value==="todo"){ const i=screens.findIndex(x=>!store.done[x.screen_id]); if(i>=0) Go(i);} };
+  card.querySelectorAll("tr[data-k]").forEach(tr=>{
+    const k=+tr.dataset.k;
+    tr.onmouseenter=()=>Hover(k,true); tr.onmouseleave=()=>Hover(k,false);
+    tr.querySelectorAll("[data-f]").forEach(inp=>inp.onchange=()=>{
+      const l=labs[k], f=inp.dataset.f;
+      if(f==="category") l.category=inp.value;
+      else l[f]=inp.checked;
+      if(f==="sensitive"){ l.category=l.sensitive?(l.category==="NONE"?"IDENTIFIER":l.category):"NONE"; }
+      Save(); Render();
+    });
+  });
+  Progress();
+}
+function Hover(k,on){ document.querySelectorAll(`[data-k="${k}"]`).forEach(e=>e.classList.toggle("hover",on)); }
+function Esc(x){ return String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function Go(i){ if(i<0||i>=screens.length) return; cur=i; Render(); window.scrollTo(0,0); }
+function MarkDone(){ const s=screens[cur]; store.done[s.screen_id]=true; Save(); Go(Math.min(cur+1,screens.length-1)); Progress(); }
+function Progress(){ const n=screens.filter(s=>store.done[s.screen_id]).length;
+  ById("progtxt").textContent=`${n} / ${screens.length} done`; ById("progbar").style.width=(screens.length?n/screens.length*100:0)+"%"; }
+ById("file").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const txt=await f.text();
+  screens=txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>JSON.parse(l));
+  fileKey=f.name+":"+screens.length; store={labels:{},done:{}}; Load();
+  const first=screens.findIndex(x=>!store.done[x.screen_id]); cur=first>=0?first:0; Render();
+};
+ById("resume").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const d=JSON.parse(await f.text());
+  store.labels=Object.assign(store.labels, d.labels||{}); store.done=Object.assign(store.done, d.done||{});
+  if(d.annotator) ById("annot").value=d.annotator; Save(); Render();
+};
+ById("export").onclick=()=>{
+  const out={annotator:ById("annot").value||"", exported:new Date().toISOString(), n_screens:screens.length,
+             n_done:screens.filter(s=>store.done[s.screen_id]).length, labels:store.labels, done:store.done};
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));
+  a.download="hand_labels.json"; a.click();
+};
+document.addEventListener("keydown",e=>{
+  if(!screens.length||e.target.tagName==="INPUT"&&e.target.type==="text") return;
+  if(e.key==="ArrowRight"||e.key==="n") Go(cur+1);
+  else if(e.key==="ArrowLeft"||e.key==="p") Go(cur-1);
+  else if(e.key==="Enter"){ e.preventDefault(); MarkDone(); }
+});
+</script>
+</body>
+</html>

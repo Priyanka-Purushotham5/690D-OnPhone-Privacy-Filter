@@ -1,0 +1,633 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[top=1in,bottom=1in,left=0.75in,right=0.75in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{url}
+
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\setlength{\columnsep}{0.25in}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\base}{\textsc{Base}}
+\newcommand{\forms}{\textsc{Base+Forms}}
+
+\title{\textbf{Task-Aware On-Device Privacy Filtering\\for Mobile GUI Agents}}
+\author{
+    Priyanka Purushotham \qquad Rohit Bangalore Vijaya\\[3pt]
+    \small University of Massachusetts Amherst\\
+    \small ECE 690OD: On-Device Deep Learning
+}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+% ==================================================
+\begin{abstract}
+Mobile GUI agents send the phone's screen to a cloud model at every
+step, exposing private information the task does not need. We present
+an on-device filter that reads the Android accessibility tree and the
+user's task and hides items that are sensitive \emph{and} not needed,
+before the screen leaves the phone. A two-level student, a MiniLM item
+encoder whose outputs are cached per item plus a small screen-level
+transformer, is distilled from a Qwen3-14B teacher on AndroidControl
+screens, quantized to int8, and deployed with LiteRT on a Nothing Phone
+(2a). On 186 human-reviewed screens from held-out apps it reaches F1
+0.80 with 22\% leakage and 3.5\% over-redaction, against 0.22 and 0.23
+for Presidio and GLiNER-PII and 0.86 for the teacher. Int8 costs no
+accuracy; int4 does. A cached screen takes 49\,ms on the phone, a new
+one 776\,ms.
+\end{abstract}
+
+% ==================================================
+\section{Introduction}
+\label{sec:introduction}
+
+LLM agents that operate phone apps read the screen through the Android
+accessibility tree and send it to a cloud model, which picks the next
+action. Every step uploads everything visible (names, account numbers,
+balances, messages) whether or not the agent needs it.
+
+PII detectors judge text in isolation, which causes two problems. The
+first is \emph{over-redaction}: to update a shipping address, the agent
+must read and edit the street and ZIP code, so hiding them breaks the
+task. The second is \emph{contextual leakage}: a name under an
+``Account holder'' label has no recognizable pattern and goes
+undetected. Whether to hide an item depends on the task and on where the
+item sits on the screen.
+
+We therefore predict two things per UI item, whether it is sensitive and
+whether the task needs it, and hide it only if it is sensitive and not
+needed. The filter must run on the phone, since sending the screen to a
+cloud filter defeats the purpose. The question becomes one of
+compression: how much of a large teacher's judgment fits in a model that
+runs on a mid-range phone?
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A two-level student for incremental on-device inference (cached
+item encodings plus a screen transformer), distilled from an LLM with
+soft labels and fake-PII label repair (Sec.~\ref{sec:method}).
+\item A full deployment: int8 LiteRT models, a Java tokenizer and
+serializer verified token-for-token against Python, and an
+accessibility-service overlay on a Nothing Phone (2a)
+(Sec.~\ref{sec:deployment}).
+\item An evaluation on held-out apps with human-reviewed labels against
+two published PII detectors, with three ablations, int8/int4
+quantization, and on-phone latency, memory and CPU
+(Sec.~\ref{sec:results}).
+\end{itemize}
+
+% ==================================================
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{PII detection.}
+Presidio~\cite{presidio} combines regular expressions, checksums and
+NER. GLiNER~\cite{gliner} performs open-type NER from label prompts, and
+its PII edge variant targets small devices. BERT token classifiers such
+as ab-ai/pii\_model~\cite{pii_model} detect fixed PII categories. None of
+them considers the user's task.
+
+\paragraph{GUI agents.}
+Android agents act on accessibility trees, screenshots, or both.
+AndroidControl~\cite{androidcontrol} provides real episodes with
+natural-language goals and trees; we build our data from it.
+
+\paragraph{Compression.}
+Knowledge distillation~\cite{distillation} trains a small student on a
+teacher's soft outputs; MiniLM~\cite{minilm} is a distilled BERT
+encoder. Integer quantization~\cite{quantization} stores weights in eight
+or fewer bits, and AWQ~\cite{awq} makes 4-bit LLMs practical, which is
+how we serve the Qwen3-14B teacher~\cite{qwen3} with vLLM~\cite{vllm}.
+On the phone we use LiteRT, with ai-edge-torch and
+ai-edge-quantizer~\cite{googleaiedge} for conversion and quantization.
+
+% ==================================================
+\section{Problem and Metrics}
+\label{sec:problem}
+
+A screen is a task string $t$ and UI items $x_1,\ldots,x_n$, each with a
+role (e.g.\ EditText), visible text, view ID, flags and bounds. The
+filter estimates $p_i^s = P(\mathrm{class}_i \neq \mathrm{none} \mid
+t, x_{1:n})$ over six classes (none, identifier, social, behavior,
+health, financial) and $p_i^n = P(\mathrm{needed}_i \mid t, x_{1:n})$.
+Item $i$ is hidden iff $p_i^s \geq \tau_s \land p_i^n < \tau_n$, or if
+it is a password field.
+
+Let $G$ be the items that should be hidden (sensitive and not needed),
+$N$ the needed items and $R$ the hidden ones. Pooling items over screens,
+\begin{equation}
+\mathrm{Leakage} = \frac{|G \setminus R|}{|G|}, \qquad
+\mathrm{Over\text{-}redaction} = \frac{|N \cap R|}{|N|}.
+\end{equation}
+\emph{Contextual leakage} restricts $G$ to items without a
+regex-detectable format (names, cities, account references). Precision,
+recall and F1 treat should-hide items as positives. 95\% confidence
+intervals come from 1,000 bootstrap resamples over screens.
+
+% ==================================================
+\section{Method}
+\label{sec:method}
+
+\paragraph{Serialization.}
+Each item is a BERT sentence pair of at most 64 tokens. Segment A is the
+role and text (\texttt{EditText | 123 Example Lane}); segment B is local
+context: the nearest ancestor's text and the previous and next items'
+text, which lets the encoder link a value to its field label. The task
+and a screen summary (app, screen title) are single segments.
+
+\paragraph{Student.}
+The item encoder is MiniLM-L6-H384 (22.7M parameters), mean-pooled over
+segment A into a 384-d vector. Because this depends only on the item and
+its neighbours, it is cached and recomputed only when the item changes.
+The screen layer takes 130 positions (task, summary, up to 128 items),
+adds a type embedding and a projection of five layout features
+(normalized box, tree depth), and runs two pre-norm transformer layers
+with six heads. Two heads output six sensitivity logits and one need
+logit (Fig.~\ref{fig:pipeline}). The whole student has about 25M
+parameters.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.35cm and 0.35cm,
+    block/.style={draw, rounded corners=2pt, align=center,
+        minimum height=0.85cm, text width=2.1cm, font=\small, fill=gray!7},
+    model/.style={block, fill=blue!7},
+    arrow/.style={-{Stealth[length=2mm]}, thick}]
+\node[block] (input) {Accessibility\\tree + task};
+\node[block, right=of input] (serialize) {Serialize\\items};
+\node[model, right=of serialize] (encoder) {Item encoder\\(cached)};
+\node[model, below=0.7cm of encoder] (screen) {Screen layer\\(2 layers)};
+\node[block, left=of screen] (filter) {Hide if sensitive\\and not needed};
+\node[block, dashed, left=of filter] (cloud) {Cloud agent};
+\draw[arrow] (input) -- (serialize);
+\draw[arrow] (serialize) -- (encoder);
+\draw[arrow] (encoder) -- (screen);
+\draw[arrow] (screen) -- (filter);
+\draw[arrow] (filter) -- (cloud);
+\node[font=\small, above=0.2cm of serialize] {On the phone (LiteRT, int8)};
+\end{tikzpicture}%
+}
+\caption{Filtering pipeline. Each item is encoded once and cached; the
+screen transformer jointly processes the task, screen summary and item
+vectors.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Teacher and labels.}
+The teacher is Qwen3-14B with AWQ 4-bit weights, served with vLLM. Its
+prompt defines the classes, states that field labels are not sensitive
+though their values may be, and asks for JSON per item; soft labels come
+from the log-probabilities of the true/false tokens, and invalid outputs
+are retried once. On Form Lab (Sec.~\ref{sec:data}) it reaches F1 0.98
+with 3.3\% leakage and no over-redaction; the 8B model we started with
+had 24.5\% leakage and 18.2\% over-redaction.
+
+For augmentation, each screen gets a copy with personal data replaced by
+fake values (names, phones, cards, balances, messages). Since we know
+where we injected them, those spans are marked sensitive, which corrects
+412 training items the teacher missed. A planned majority vote with rule
+detectors was dropped because only one detector ran on the cluster.
+
+\paragraph{Training.}
+The loss is a class-weighted KL divergence between the student's and
+teacher's sensitivity distributions plus a BCE loss on need. Sensitive
+items are a few percent of all items: our first student (5 epochs,
+inverse-square-root weights) leaked 73\% of should-hide items on held-out
+apps (F1 0.37). Three changes fixed this: inverse-frequency class weights
+relative to none, capped at 30; 15 epochs; and threshold calibration.
+
+After each epoch we grid-search $(\tau_s,\tau_n)$ for the best
+validation F1, keep the best epoch, and fold its thresholds into the
+head biases: we subtract $\log\frac{1-\tau_s}{\tau_s}$ from the none
+logit and add $\log\frac{1-\tau_n}{\tau_n}$ to the need logit. A fixed
+0.5 threshold on the new outputs is then exactly the calibrated rule on
+the old ones, so the exported models and the phone use 0.5. We use AdamW
+(learning rate $5\times10^{-5}$ for the encoder, $5\times10^{-4}$ for
+the rest), batches of 16 screens, and fp16.
+
+\paragraph{Two students.}
+We train two students with the same architecture and recipe. The
+\base{} student learns from AndroidControl screens only; it is the model
+in Tables~\ref{tab:accuracy}--\ref{tab:performance}. The \forms{} student
+adds 1,200 synthetic web forms to fix a failure of \base{} on forms
+(Sec.~\ref{sec:domain_gap}); it is the model in our demo and in
+Fig.~\ref{fig:overlay}. Their calibrated thresholds are
+$\tau_s{=}0.5, \tau_n{=}0.9$ for \base{} and $\tau_s{=}0.6,
+\tau_n{=}0.9$ for \forms{}.
+
+% ==================================================
+\section{On-Device Deployment}
+\label{sec:deployment}
+
+The item encoder and screen layer are exported separately to TFLite with
+ai-edge-torch and quantized post-training with ai-edge-quantizer (int8
+weights, fp32 activations; int4 also tested for the encoder). The encoder
+takes a fixed batch of 16 items.
+
+On Android, an \texttt{AccessibilityService} in the TreeInspector
+app walks the node tree in pre-order when the window changes, at most
+every 0.7\,s. It builds items with the same rules as the Python capture
+(clip bounds to the screen, drop duplicate overlapping items, keep the
+password flag), serializes and tokenizes them in Java, and runs both
+LiteRT models on a worker thread. An LRU cache maps an item's token IDs
+to its encoder output, so only new or changed items are encoded. An
+overlay shows the filtered tree (Fig.~\ref{fig:overlay}).
+
+To keep training and deployment identical, we compared the Java
+WordPiece tokenizer, serializer, encoder inputs, layout features and
+screen builder against Python on fixed fixtures. All matched: 505/505
+tokenizations, 239/239 segment pairs, 253/253 model inputs, 910/910
+layout rows and 3/3 screens. The Java tokenizer had to mimic the Rust
+normalizer of the Hugging Face fast tokenizer, whose whitespace and
+control-character handling differs from the Python reference. The tests
+also caught a bug on our Python side: under transformers 5 the tokenizer
+ignored our vocabulary file and mapped every word to \texttt{[UNK]}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{form_lab_overlay.png}
+\caption{The int8 \forms{} student on a Nothing Phone (2a), Form Lab in
+Chrome. The overlay shows what would reach the cloud agent; both panels
+show the same page and values, and only the task changes. (a)~The
+address fields the task needs stay visible; the name, email, phone and
+the delivery note (which contains the email) are hidden. (b)~For a task
+that needs no personal data, every value is hidden and every field label
+stays visible.}
+\label{fig:overlay}
+\end{figure*}
+
+% ==================================================
+\section{Data and Evaluation Sets}
+\label{sec:data}
+
+\paragraph{AndroidControl.}
+We sample 2,000 screens from three AndroidControl shards (two steps per
+episode), add one fake-PII copy where possible, and split 80/10/10 by
+hashed app package, so validation and test apps never appear in
+training. The teacher labels all splits.
+
+\paragraph{Human-reviewed test set.}
+The test split has 186 screens and 4,842 items, of which 204 should be
+hidden and 282 are needed. In a custom web tool, sensitivity was
+pre-filled from the teacher and need from a second LLM (Claude)
+following written rules; one annotator reviewed every screen.
+
+\paragraph{Form Lab.}
+A static web page with synthetic contact details, a shipping address, a
+password, an unrelated account summary and a notification toggle. Four
+tasks have exact rule-based labels; with three fake-PII variants this
+gives 16 screens (184 should-hide and 44 needed items). As a single
+layout, it is a stress test, not our main benchmark.
+
+% ==================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy against prior methods}
+\label{sec:accuracy}
+
+\begin{table}[t]
+\centering
+\caption{Human-reviewed test set (186 screens, held-out apps), \base{}
+student. Ctx: contextual leakage. Over: over-redaction, with 95\% CI.}
+\label{tab:accuracy}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Method & Leak$\downarrow$ & Ctx$\downarrow$ & Over$\downarrow$ & F1$\uparrow$ \\
+\midrule
+Presidio~\cite{presidio} & 0.39 & 0.19 & 0.23 & 0.22 \\
+GLiNER-PII-edge~\cite{gliner} & 0.37 & 0.47 & 0.27 & 0.23 \\
+Oracle, task-unaware & 0.00 & 0.00 & 0.06 & 0.96 \\
+\textbf{\base{} student (ours)} & 0.22 & 0.29 & 0.035 & 0.80 \\
+\quad 95\% CI & & & [0.01, 0.07] & \\
+Teacher, Qwen3-14B AWQ & 0.18 & 0.28 & 0.018 & 0.86 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:accuracy} shows that both published detectors hide
+23--27\% of what the agent needs, yet still leak 37--39\% of what should
+be hidden; with precision 0.14, most of what they hide should have stayed
+visible. The student leaks 22\% while hiding 3.5\% of needed items, for
+F1 0.80 against 0.22 and 0.23, and keeps most of the teacher's 0.86 at a
+fraction of its size. Presidio's lower contextual leakage (19\%) comes
+with 23\% over-redaction.
+
+A task-unaware oracle, which hides exactly the sensitive items, still
+hides 6\% of needed items: those that are both sensitive and needed. The
+student's 3.5\% is lower, showing that its need predictions keep some of
+these visible, though part of the gap comes from its 22\% leakage. Most
+of its misses are contextual (29\% contextual leakage).
+
+\subsection{Ablations}
+\label{sec:ablations}
+
+\begin{table}[t]
+\centering
+\caption{Ablations of the \base{} student, same recipe. Human:
+human-reviewed test set. Apps: F1 on all test-app screens with teacher
+labels.}
+\label{tab:ablations}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{3}{c}{Human} & \multicolumn{1}{c}{Apps} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}
+Variant & Leak & Over & F1 & F1 \\
+\midrule
+Full & 0.22 & 0.035 & 0.80 & 0.82 \\
+Teacher labels only (no fake-PII fix) & 0.33 & 0.028 & 0.75 & 0.75 \\
+No screen context (MLP head) & 0.17 & 0.092 & 0.66 & 0.69 \\
+No task input & 0.23 & 0.035 & 0.79 & 0.82 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Fake-PII label repair cuts leakage from 33\% to 22\% (Table~\ref{tab:ablations}),
+mostly on contextual items (50\% to 29\%): names and similar values the
+teacher misses but whose location we know. Replacing the screen
+transformer with an MLP head nearly triples over-redaction (3.5\% to
+9.2\%) and drops F1 to 0.66.
+
+Removing the task input changes almost nothing here (F1 0.79). On native
+screens the needed items can often be inferred from the screen itself (a
+focused field, the button about to be pressed); only about 6\% of items
+are needed, and only 16 of the 282 needed items (5.7\%) are also
+sensitive, exactly the task-unaware oracle's over-redaction. In our
+synthetic forms, by contrast, 73\% of needed items are sensitive, and
+there the task matters (Sec.~\ref{sec:domain_gap}).
+
+\subsection{Quantization}
+\label{sec:quantization}
+
+On Form Lab, int8 LiteRT matches fp32 (F1 0.817 vs.\ 0.819 for \base{},
+same leakage and over-redaction; identical results for \forms{}). The
+int8 encoder's outputs have cosine similarity 0.9993 with fp32 and the
+int8 screen layer makes the same decision on every item. Int4 for the
+encoder drops the cosine to 0.86, raising leakage from 4.3\% to 34.8\%
+(F1 0.67) for \base{} and over-redaction from 25.0\% to 43.2\% for
+\forms{}.
+
+On a 4-thread x86 CPU, int8 shrinks the encoder 3.8$\times$ (89.9 to
+23.5\,MB) and the memory it adds when loaded 3.4$\times$ (135.5 to
+39.8\,MB), but speeds it up only 1.26$\times$ (112.6 to 89.3\,ms per 16
+items), since weight-only quantization keeps fp32 activations; int4
+(12.3\,MB) adds 1.21$\times$. The small screen layer is slightly slower
+in int8 (4.7 vs.\ 3.8\,ms). Quantization therefore buys size and memory
+more than speed, and int4 costs accuracy, so we deploy int8.
+
+\subsection{On-device performance}
+\label{sec:performance}
+
+\begin{table}[t]
+\centering
+\caption{Int8 models on a Nothing Phone (2a) (MediaTek Dimensity 7200
+Pro, Android 16), 91 filtering runs while scrolling Form Lab for 90\,s.}
+\label{tab:performance}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Measurement & Median & p90 \\
+\midrule
+New screen (items not cached), total & 776\,ms & 793\,ms \\
+\quad of which item encoder & 747\,ms & 763\,ms \\
+Cached screen, total & 49\,ms & 55\,ms \\
+Screen layer (every run) & 28\,ms & 30\,ms \\
+Throughput & \multicolumn{2}{r}{3.9 screens/s} \\
+App memory (PSS / native heap) & \multicolumn{2}{r}{188 / 67\,MB} \\
+CPU (mean / p90 of samples) & \multicolumn{2}{r}{38\% / 103\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:performance} reports measurements over adb. In 65 of 91
+runs every item was cached and filtering took a median 49\,ms, about
+16$\times$ faster than a new screen (776\,ms). The encoder dominates
+(about 36\,ms per item, partly from padding the fixed batch of 16): it
+needs 11.0\,G multiply-accumulates per batch (0.69\,G per item) against
+0.31\,G for the whole screen layer, so caching removes about 97\% of the
+compute for unchanged items. Memory grew only 2.5\,MB over the session
+and CPU peaked near one core. The \forms{} student has the same
+architecture and file sizes, so these numbers apply to it too. The
+cached overhead is barely noticeable; a new screen adds nearly a second,
+which is acceptable for agents acting every one to a few seconds.
+GPU/NPU delegates, a smaller batch signature or a smaller encoder are the
+natural next steps.
+
+\subsection{Web forms: a domain gap}
+\label{sec:domain_gap}
+
+Before retraining, the \base{} student leaked only 4.3\% on Form Lab
+but hid 54.5\% of the items its tasks need, while the teacher hid none.
+Every \base{} variant (full, no task, no context, teacher labels only)
+had exactly this over-redaction, consistent with hiding every needed
+field that is sensitive, as a task-unaware filter would. On the phone,
+for ``Update my shipping address'', \base{} hid the address fields and
+even several field labels. AndroidControl contains very few web forms,
+and \base{} gave low need scores to exactly the fields the task must
+edit.
+
+Recalibrating \base{} did not help. Choosing $(\tau_s,\tau_n)$ on
+validation data with a 10\% cap on over-redaction left the thresholds
+unchanged; adding Form Lab to the calibration set lowered its
+over-redaction only to 43\%, while human-test leakage rose from 22\% to
+36\% (F1 0.75). The problem was how the model ranked items, not where
+the thresholds sat, so we retrained.
+
+\paragraph{Synthetic forms.}
+A generator builds web-form screens from ten task types (shipping
+address, phone, email, name, payment card, password, delivery notes,
+emergency contact, date of birth, notification toggle), each with one to
+four task phrasings. Each form combines the sections the task needs with
+one to three random others, and varies field labels, view IDs, values,
+scroll position (viewport crop) and an optional browser toolbar. Labels
+follow rules: every personal value is sensitive, and the fields the task
+edits plus the save button (or the target toggle) are needed. We
+generate 1,200 training forms (21,104 items: 5,667 sensitive, 1,573
+needed, 1,152 both) and 150 validation forms, and add them to the
+AndroidControl training and validation sets.
+
+\paragraph{Training.}
+\forms{} uses the same recipe for 15 epochs (about 1.5 minutes per epoch
+on one NVIDIA A16 GPU). On the mixed validation set, calibrated
+over-redaction falls from 36\% after the first epoch to 17\% after the
+last, and F1 rises from 0.77 to 0.85 (Fig.~\ref{fig:curve}); most of the
+drop comes in the last five epochs, so longer training may help further.
+A copy trained without the task input stays near 33\% throughout and
+peaks at F1 0.82. Calibration picks $\tau_s{=}0.6$, the top of our grid,
+which suggests a wider grid could lower over-redaction further.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth, height=4.2cm,
+    xlabel={Epoch}, ylabel={Val.\ over-redaction},
+    xmin=1, xmax=15, ymin=0.1, ymax=0.45,
+    xtick={1,3,5,7,9,11,13,15},
+    ytick={0.1,0.2,0.3,0.4},
+    grid=major, grid style={gray!20},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    legend style={font=\scriptsize, at={(0.03,0.05)}, anchor=south west},
+]
+\addplot[blue, thick, mark=*, mark size=1.2pt] coordinates {
+(1,0.364)(2,0.348)(3,0.346)(4,0.402)(5,0.342)(6,0.324)(7,0.328)(8,0.336)
+(9,0.308)(10,0.330)(11,0.202)(12,0.212)(13,0.184)(14,0.184)(15,0.172)};
+\addlegendentry{\forms{}}
+\addplot[gray, thick, dashed, mark=o, mark size=1.2pt] coordinates {
+(1,0.388)(2,0.332)(3,0.348)(4,0.334)(5,0.334)(6,0.340)(7,0.330)(8,0.336)
+(9,0.338)(10,0.352)(11,0.328)(12,0.324)(13,0.326)(14,0.330)(15,0.330)};
+\addlegendentry{\forms{}, no task input}
+\end{axis}
+\end{tikzpicture}
+\caption{Calibrated over-redaction on the validation set (AndroidControl
+plus synthetic forms) after each epoch. Only the student that sees the
+task learns to keep needed form fields visible.}
+\label{fig:curve}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\base{} vs.\ \forms{}. Form Lab: 16 screens, rule labels.
+Human: the 186-screen human-reviewed set.}
+\label{tab:forms}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{Form Lab} & \multicolumn{2}{c}{Human} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & Leak & Over & F1 & Leak & F1 \\
+\midrule
+\base{} & 0.043 & 0.545 & 0.82 & 0.22 & 0.80 \\
+\base{}, recalibrated with Form Lab & 0.266 & 0.432 & 0.75 & 0.36 & 0.75 \\
+\forms{} & 0.087 & 0.250 & 0.93 & 0.19 & 0.76 \\
+\forms{}, no task input & 0.087 & 0.545 & 0.89 & 0.20 & 0.77 \\
+\forms{}, int8 LiteRT & 0.087 & 0.250 & 0.93 & -- & -- \\
+\forms{}, int4 encoder & 0.087 & 0.432 & 0.91 & -- & -- \\
+Teacher, Qwen3-14B AWQ & 0.033 & 0.000 & 0.98 & 0.18 & 0.86 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Form Lab.}
+\forms{} cuts Form Lab over-redaction from 54.5\% to 25.0\% (95\% CI
+[0.16, 0.34] vs.\ [0.37, 0.66]) and raises F1 from 0.82 to 0.93
+(Table~\ref{tab:forms}), with precision 0.94 and recall 0.91. Leakage
+rises from 4.3\% to 8.7\%, but all of it is contextual: every item with
+a recognizable format (emails, phone numbers) is hidden, while 19\% of
+contextual items such as names are shown. The int8 export gives exactly
+the fp32 results.
+
+The task input is what makes this work: trained on the same data
+without the task, the model stays at 54.5\% on Form Lab, as it did on
+the validation set (Fig.~\ref{fig:curve}). On a form, whether a private
+field must stay visible depends on what the user wants, and the student
+learns this only when it sees the task, which the native-app ablation
+could not show. Fig.~\ref{fig:overlay} shows this on the phone: on the
+same page, the address is visible for the address task and hidden for
+the Save task, where a task-unaware detector must answer the same both
+times. With items cached, the overlay reports about 15--35\,ms of model
+time per update.
+
+\paragraph{Native apps.}
+On the human test set, leakage (22.1\% to 19.1\%) and over-redaction
+(3.5\% to 3.9\%) change within their CIs, but precision drops from 0.81
+to 0.71, so F1 falls from 0.80 to 0.76. On all test-app screens,
+leakage falls from 21.7\% to 18.7\% and F1 from 0.82 to 0.78: \forms{}
+hides more non-sensitive items the task does not need. The no-task copy
+is again on par there (F1 0.77). Because the form generator was written
+after we saw this failure and covers Form Lab's task types, the Form Lab
+numbers after retraining are same-domain and likely optimistic; the
+human test set remains the independent check.
+
+% ==================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+A student of about 25M parameters, distilled from a 14B teacher, can
+filter mobile agent screens on a mid-range phone. On held-out apps it
+clearly beats published PII detectors, keeps its accuracy at int8, and
+adds about 50\,ms per step once items are cached. Its weak point was web
+forms: synthetic forms halve over-redaction there, but only when the
+model sees the task, which is direct evidence that task awareness
+matters. Closing the remaining gap without losing native-app accuracy
+needs real data in which the task decides whether a private field stays
+visible.
+
+% ==================================================
+\begin{thebibliography}{11}
+\small
+
+\bibitem{presidio}
+Microsoft. Presidio: Data protection and de-identification SDK.
+\url{https://github.com/microsoft/presidio}.
+
+\bibitem{gliner}
+U.~Zaratiana, N.~Tomeh, P.~Holat, and T.~Charnois. GLiNER: Generalist
+model for named entity recognition using bidirectional transformer.
+\emph{NAACL}, 2024.
+
+\bibitem{pii_model}
+ab-ai. pii\_model. \url{https://huggingface.co/ab-ai/pii_model}.
+
+\bibitem{androidcontrol}
+W.~Li et al. On the effects of data scale on UI control agents.
+\emph{NeurIPS Datasets and Benchmarks}, 2024.
+
+\bibitem{distillation}
+G.~Hinton, O.~Vinyals, and J.~Dean. Distilling the knowledge in a neural
+network. \emph{arXiv:1503.02531}, 2015.
+
+\bibitem{minilm}
+W.~Wang et al. MiniLM: Deep self-attention distillation for
+task-agnostic compression of pre-trained transformers. \emph{NeurIPS},
+2020.
+
+\bibitem{quantization}
+B.~Jacob et al. Quantization and training of neural networks for
+efficient integer-arithmetic-only inference. \emph{CVPR}, 2018.
+
+\bibitem{awq}
+J.~Lin et al. AWQ: Activation-aware weight quantization for LLM
+compression and acceleration. \emph{MLSys}, 2024.
+
+\bibitem{qwen3}
+Qwen Team. Qwen3 technical report. \emph{arXiv:2505.09388}, 2025.
+
+\bibitem{vllm}
+W.~Kwon et al. Efficient memory management for large language model
+serving with PagedAttention. \emph{SOSP}, 2023.
+
+\bibitem{googleaiedge}
+Google AI Edge. LiteRT, ai-edge-torch and ai-edge-quantizer.
+\url{https://github.com/google-ai-edge}.
+
+\end{thebibliography}
+\end{document}

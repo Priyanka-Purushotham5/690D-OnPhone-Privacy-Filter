@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_filter_description">On-device privacy filter: shows which screen items would be hidden from a cloud agent for the current task.</string>
+</resources>

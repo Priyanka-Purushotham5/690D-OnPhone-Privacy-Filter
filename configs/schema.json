@@ -1,0 +1,40 @@
+{
+  "contract_version": "v0",
+  "classes": ["NONE", "IDENTIFIER", "SOCIAL", "BEHAVIOR", "HEALTH", "FINANCIAL"],
+  "placeholder_prefixes": {
+    "PERSON": "PERSON",
+    "PHONE": "PHONE",
+    "EMAIL": "EMAIL",
+    "ADDRESS": "ADDRESS",
+    "DATE": "DATE",
+    "MESSAGE": "MESSAGE",
+    "CONTACT": "CONTACT",
+    "HEALTH": "HEALTH",
+    "FINANCIAL": "FINANCIAL",
+    "PASSWORD": "PASSWORD",
+    "OTHER": "OTHER"
+  },
+  "class_default_placeholder": {
+    "IDENTIFIER": "OTHER",
+    "SOCIAL": "MESSAGE",
+    "BEHAVIOR": "OTHER",
+    "HEALTH": "HEALTH",
+    "FINANCIAL": "FINANCIAL"
+  },
+  "tokenizer": {
+    "hf_model": "nreimers/MiniLM-L6-H384-uncased",
+    "lowercase": true,
+    "vocab_size": 30522
+  },
+  "max_item_tokens": 64,
+  "max_task_tokens": 32,
+  "max_screen_tokens": 32,
+  "item_batch": 16,
+  "max_items": 128,
+  "screen_positions": 130,
+  "hidden_size": 384,
+  "layout_features": ["left", "top", "right", "bottom", "depth_over_32"],
+  "type_ids": {"task": 0, "screen": 1, "item": 2, "pad": 3},
+  "thresholds": {"tau_s": 0.5, "tau_n": 0.5},
+  "screen_size_default": [1080, 2400]
+}

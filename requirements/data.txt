@@ -1,0 +1,5 @@
+tensorflow-cpu
+android-env
+faker
+transformers
+torch
